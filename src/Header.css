@@ -1,34 +1,67 @@
-.logo-box .ball-logo,.search-logo{
-    width: 30px;
-    padding: 5px;
-    margin: 0;
-    transform: rotate(-35deg);
-    border-radius: 50%;
-    margin-left: 10px;
+.logo-box .ball-logo,
+.search-logo {
+  width: 30px;
+  padding: 5px;
+  margin: 0;
+  transform: rotate(-35deg);
+  border-radius: 50%;
+  margin-left: 10px;
 }
-.search-logo{
-    filter: saturate(6);
-    
+.search-logo {
+  filter: saturate(6);
 }
-.logo-box{
-    padding: 5px;
+.logo-box {
+  padding: 5px;
 }
-.logo-box .logo-text{
-    width: 100px;
-    padding: 5px;
+.logo-box .logo-text {
+  width: 100px;
+  padding: 5px;
 }
 
-.logo-box{
+.logo-box {
+  position: relative;
+}
+
+.header {
+  background-color: rgba(90, 90, 90, 0.171);
+  backdrop-filter: blur(10px);
+  margin: 20px;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.274);
+  top: 20px;
+  z-index: 100;
+  position: sticky;
+}
+.header::after{
+  content: "search";
+  font-size: 0.8rem;
+  padding: 2px 5px;
+  width: 50px;
+  height: 20px;
+  background-color: rgba(173, 173, 173, 0.651); /* Temporary color to make it visible */
+  position: absolute;
+  bottom: -28px;
+border-radius: 10px;
+  left: 7px;
+  z-index: 10;
+}
+@media (max-width: 390px) {
+  .logo-box .ball-logo,
+  .search-logo {
+    width: 25px;
+  }
+  .logo-box .logo-text {
+    width: 80px;
+  }
+  .logo{
     position: relative;
-}
-
-.header{
-    background-color:rgba(90, 90, 90, 0.171);
-    backdrop-filter: blur(10px);
-    margin: 20px;
-    border-radius: 50px;
-    border: 1px solid rgba(255, 255, 255, 0.274);
-    top: 20px;
-    z-index: 100;
-    position: sticky;
+  }
+  .logo::before {
+    content: "";
+    width: 50px;
+    height: 20px;
+    background-color: white;
+    position: absolute;
+    top: -10px;
+  }
 }

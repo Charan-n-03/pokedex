@@ -16,14 +16,14 @@ export default function Header(props) {
         {!logoVisibility ? (
             <img
             src={ballLogo}
-            className="ball-logo"
+            className="ball-logo logo"
             onClick={handleVisibilty}
             alt="logo"
             />
         ) : (
             <img
             src={searchlogo}
-            className="search-logo"
+            className="search-logo logo"
             onClick={handleVisibilty}
             alt="searchlog"
             />

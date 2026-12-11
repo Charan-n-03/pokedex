@@ -63,19 +63,21 @@ export default function Display(props) {
   const [isLoading, setIsLoading] = useState(true);
   // console.log(pokemon);
 
-useEffect(() => {
-  let ignore = false;
-  setIsLoading(true);
-  fetch(`https://pokeapi.co/api/v2/pokemon/${props.pokemonId}`)
-    .then((r) => r.json())
-    .then((data) => {
-      if (!ignore) {
-        setPokemon(data);
-        setIsLoading(false);
-      }
-    });
-  return () => { ignore = true; };
-}, [props.pokemonId]);
+  useEffect(() => {
+    let ignore = false;
+    setIsLoading(true);
+    fetch(`https://pokeapi.co/api/v2/pokemon/${props.pokemonId}`)
+      .then((r) => r.json())
+      .then((data) => {
+        if (!ignore) {
+          setPokemon(data);
+          setIsLoading(false);
+        }
+      });
+    return () => {
+      ignore = true;
+    };
+  }, [props.pokemonId]);
   const smallImages = Object.entries(pokemon?.sprites).map(([key, value]) => {
     if (typeof value == "string") {
       return <img src={value} alt={key} className="small-images" />;
@@ -93,9 +95,14 @@ useEffect(() => {
   ));
   return (
     <div className="pokemon-display">
-      {isLoading && <div className="loading"><Loader/></div> }
+      {isLoading && (
+        <div className="loading">
+          <Loader />
+        </div>
+      )}
       <div className="display-container">
         <img
+          class="main-image"
           src={pokemon.sprites.other[["official-artwork"]].front_default}
           alt={pokemon.name}
         />
