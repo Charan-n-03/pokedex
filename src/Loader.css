@@ -1,0 +1,108 @@
+.orb-scene {
+  --orb-size: 120px;
+  display: grid;
+  justify-items: center;
+  gap: 28px;
+}
+
+.orb-bounce {
+  animation: orb-bounce 1.2s cubic-bezier(0.3, 0, 0.4, 1) infinite;
+}
+
+.orb {
+  position: relative;
+  width: var(--orb-size);
+  height: var(--orb-size);
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(
+    to bottom,
+    #1fb5a8 0 48%,
+    #1b2330 48% 52%,
+    #f3e9d2 52% 100%
+  );
+  box-shadow:
+    inset -10px -12px 22px rgba(0, 0, 0, 0.28),
+    inset 8px 8px 16px rgba(255, 255, 255, 0.18);
+  animation: orb-spin 2.4s ease-in-out infinite;
+}
+
+.orb-hub {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 28%;
+  height: 28%;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: #1b2330;
+  border-radius: 8px;
+}
+
+.orb-hub::after {
+  content: "";
+  position: absolute;
+  inset: 24%;
+  border-radius: 4px;
+  background: #ffd166;
+  animation: orb-glow 1.2s ease-in-out infinite;
+}
+
+.orb-shadow {
+  width: calc(var(--orb-size) * 0.83);
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  filter: blur(4px);
+  animation: orb-shadow 1.2s cubic-bezier(0.3, 0, 0.4, 1) infinite;
+}
+
+.orb-label {
+  color: #9aa4b5;
+  letter-spacing: 0.3em;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.orb-label span {
+  display: inline-block;
+  width: 1.4em;
+  overflow: hidden;
+  vertical-align: bottom;
+  text-align: left;
+  animation: orb-dots 1.4s steps(4, end) infinite;
+}
+
+@keyframes orb-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-46px); }
+}
+
+@keyframes orb-spin {
+  0% { transform: rotate(0deg); }
+  60%, 100% { transform: rotate(360deg); }
+}
+
+@keyframes orb-glow {
+  0%, 100% { box-shadow: 0 0 4px #ffd166; opacity: 0.7; }
+  50% { box-shadow: 0 0 16px 4px #ffd166; opacity: 1; }
+}
+
+@keyframes orb-shadow {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.6); opacity: 0.5; }
+}
+
+@keyframes orb-dots {
+  0% { width: 0; }
+  100% { width: 1.4em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb-bounce,
+  .orb,
+  .orb-hub::after,
+  .orb-shadow,
+  .orb-label span {
+    animation: none;
+  }
+}

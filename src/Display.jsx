@@ -1,7 +1,8 @@
 import "./Display.css";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import pokemons from "./singleData";
 import PokeStats from "./PokeStats";
+import Loader from "./Loader";
 
 export default function Display(props) {
   function randomColorGenerator() {
@@ -56,8 +57,25 @@ export default function Display(props) {
   }
   const [showMoves, setShowMoves] = useState(false);
   const pokemonId = props.pokemonId;
-  const pokemon = pokemons.find((poke) => poke.id === pokemonId);
+  const [pokemon, setPokemon] = useState(
+    pokemons.find((poke) => poke.id === pokemonId),
+  );
+  const [isLoading, setIsLoading] = useState(true);
   // console.log(pokemon);
+
+useEffect(() => {
+  let ignore = false;
+  setIsLoading(true);
+  fetch(`https://pokeapi.co/api/v2/pokemon/${props.pokemonId}`)
+    .then((r) => r.json())
+    .then((data) => {
+      if (!ignore) {
+        setPokemon(data);
+        setIsLoading(false);
+      }
+    });
+  return () => { ignore = true; };
+}, [props.pokemonId]);
   const smallImages = Object.entries(pokemon?.sprites).map(([key, value]) => {
     if (typeof value == "string") {
       return <img src={value} alt={key} className="small-images" />;
@@ -75,6 +93,7 @@ export default function Display(props) {
   ));
   return (
     <div className="pokemon-display">
+      {isLoading && <div className="loading"><Loader/></div> }
       <div className="display-container">
         <img
           src={pokemon.sprites.other[["official-artwork"]].front_default}
@@ -102,7 +121,7 @@ export default function Display(props) {
           );
         })}
         <p></p>
-        
+
         <div>
           <span className="exp-label">EXP: </span>
           <div className="outer-exp">
@@ -127,7 +146,7 @@ export default function Display(props) {
           className="moves-label"
           onClick={() => setShowMoves((prev) => !prev)}
         >
-          {showMoves ? 'HIDE MOVES' : 'SHOW MOVES'}
+          {showMoves ? "HIDE MOVES" : "SHOW MOVES"}
         </p>
         {showMoves && <div className="moves">{moves}</div>}
       </div>
