@@ -1,0 +1,34 @@
+.logo-box .ball-logo,.search-logo{
+    width: 30px;
+    padding: 5px;
+    margin: 0;
+    transform: rotate(-35deg);
+    border-radius: 50%;
+    margin-left: 10px;
+}
+.search-logo{
+    filter: saturate(6);
+    
+}
+.logo-box{
+    padding: 5px;
+}
+.logo-box .logo-text{
+    width: 100px;
+    padding: 5px;
+}
+
+.logo-box{
+    position: relative;
+}
+
+.header{
+    background-color:rgba(90, 90, 90, 0.171);
+    backdrop-filter: blur(10px);
+    margin: 20px;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.274);
+    top: 20px;
+    z-index: 100;
+    position: sticky;
+}

@@ -1,0 +1,69 @@
+.stats {
+  padding: 10px;
+  margin: 10px;
+  margin-top: 0;
+  border-radius: 15px;
+  display: inline-flex;
+  backdrop-filter: blur(10px);
+  font-size: 1rem;
+  border-top: 1px  solid rgba(255, 255, 255, 0.267);
+  border-left: 1px  solid rgba(255, 255, 255, 0.267);
+  border-right: 1px  solid rgba(255, 255, 255, 0.1);
+}
+
+.stats-bars {
+  display: flex;
+  width: 200px;
+  gap: 15px;
+  flex-direction: column;
+  padding-top: 5px;
+
+}
+
+.stats-bars .bars {
+  width: 150px;
+  border-radius: 15px;
+  height: 10px;
+  background-color: rgba(255, 255, 255, 0.253);
+  border: 0.5px solid rgba(255, 255, 255, 0.199) ;
+  margin: 5px;
+  backdrop-filter: blur(10px);
+
+}
+
+.stats-nums {
+  display: grid;
+  height: 100%;
+}
+
+.stats-numerical {
+  color: whitesmoke;
+  margin: 5px;
+  padding: 2px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.bars div {
+  height: 100%;
+  border-radius: 15px;
+}
+
+.hp {
+  background-color: rgb(94, 245, 94);
+}
+.attack{
+    background-color: rgb(250, 49, 49);
+}
+.defence{
+    background-color: rgb(202, 202, 202);
+}
+.special-attack{
+    background-color: rgb(247, 129, 86);
+}
+.special-defence{
+    background-color: rgb(248, 188, 37);
+}
+.speed{
+    background-color: rgb(243, 52, 243);
+}

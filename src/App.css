@@ -1,0 +1,10 @@
+.demo{
+    color: black;
+    position: fixed;
+    left: 50%;
+}
+.app-layout{
+    width: 100vw;
+    display: flex;
+    height: 100vh;
+}
