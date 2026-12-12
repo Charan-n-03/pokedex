@@ -161,7 +161,7 @@ h1 {
   aspect-ratio: 1/1;
 }
 
-@media (max-width: 390px) {
+@media (max-width: 430px) {
   .pokemon-display {
     flex-direction: column;
     /* width: 100vw; */

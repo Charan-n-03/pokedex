@@ -45,7 +45,7 @@ border-radius: 10px;
   left: 7px;
   z-index: 10;
 }
-@media (max-width: 390px) {
+@media (max-width: 430px) {
   .logo-box .ball-logo,
   .search-logo {
     width: 25px;
